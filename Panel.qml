@@ -44,10 +44,20 @@ Panel {
   // Keeps the confirm tile's label while it fades out.
   property var lastPendingAction: null
 
+  // Omarchy 4.5 folded the per-action power binaries into `omarchy-system
+  // <action>` and routes them through the `omarchy system <action>` dispatcher.
+  // Prefer the documented dispatcher, fall back to the grouped binary, then to
+  // the old per-action binaries so older releases keep working.
+  function systemCommand(action) {
+    return "if omarchy system --help >/dev/null 2>&1; then omarchy system " + action
+      + "; elif command -v omarchy-system >/dev/null 2>&1; then omarchy-system " + action
+      + "; else omarchy-system-" + action + "; fi"
+  }
+
   readonly property var topActions: [
-    { icon: "󰐥", label: "Shutdown", command: "omarchy system shutdown", destructive: true, confirm: true },
-    { icon: "󰜉", label: "Reboot", command: "omarchy system reboot", confirm: true },
-    { icon: "󰍃", label: "Logout", command: "omarchy system logout", confirm: true }
+    { icon: "󰐥", label: "Shutdown", command: root.systemCommand("shutdown"), destructive: true, confirm: true },
+    { icon: "󰜉", label: "Reboot", command: root.systemCommand("reboot"), confirm: true },
+    { icon: "󰍃", label: "Logout", command: root.systemCommand("logout"), confirm: true }
   ]
   readonly property var lockAction: { "icon": "󰌾", "label": "Lock", "command": "omarchy-system-lock" }
 
