@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Power menu popup. Mirrors the native Omarchy "System" menu (lock, suspend,
@@ -16,8 +17,8 @@ Panel {
   property var anchorItem: null
   property var hostWidget: null
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property color dim: Qt.darker(foreground, 1.55)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
@@ -201,7 +202,7 @@ Panel {
               Text {
                 textFormat: Text.PlainText
                 text: root.username
-                color: Color.accent
+                color: Commons.Color.accent
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.heading
                 font.bold: true
@@ -229,7 +230,7 @@ Panel {
               fontSize: Style.font.heading
               iconText: ""
               tooltipText: "Settings"
-              foreground: root.showSettings ? Color.accent : root.foreground
+              foreground: root.showSettings ? Commons.Color.accent : root.foreground
               onClicked: root.showSettings = !root.showSettings
             }
 
