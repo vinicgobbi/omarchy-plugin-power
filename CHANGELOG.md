@@ -1,3 +1,12 @@
+## v0.2.1 (2026-12-15)
+
+### Fix
+
+- **power**: esconde suspender e hibernar quando o omarchy desativa o sleep
+- fall back across omarchy power command forms
+- use omarchy system <action> for power actions
+- use grouped omarchy-system command with legacy fallback
+
 ## v0.2.0 (2026-10-03)
 
 ### Feat
