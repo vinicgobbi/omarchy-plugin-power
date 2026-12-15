@@ -5,6 +5,13 @@ a power icon to the bar; clicking it opens a popup with your user and host
 info, every power action of the native Omarchy System menu, and the
 idle/sleep switches.
 
+> [!WARNING]
+> **Not tested on a real Omarchy install.** This plugin was updated for the
+> changes in Omarchy 4.5 and 4.6 (up to 4.6.1) by checking it against
+> Omarchy's source code, but it hasn't been run on an actual Omarchy
+> machine yet. If something doesn't work, please
+> [open an issue](https://github.com/vinicgobbi/omarchy-plugin-power/issues).
+
 ## What it does
 
 Every action calls the same native `omarchy-*` commands the built-in
