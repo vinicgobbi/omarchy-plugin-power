@@ -36,6 +36,9 @@ Panel {
   property bool screensaverOff: false
   property bool suspendOff: false
   property bool hibernateAvailable: false
+  // Omarchy turns system sleep off on machines where it can't resume
+  // (omarchy-sleep-disabled, 4.5+); the native menu then hides both.
+  property bool sleepDisabled: false
 
   // Ask before Shutdown / Reboot / Logout. Saved as a bar widget setting.
   readonly property bool confirmEnabled: !!(settings && settings.confirm === true)
@@ -61,11 +64,12 @@ Panel {
   readonly property var lockAction: { "icon": "󰌾", "label": "Lock", "command": "omarchy-system-lock" }
 
   // Same visibility rules as the native menu: Suspend hides when the
-  // suspend-off toggle is set, Hibernate only when the system supports it.
+  // suspend-off toggle is set, Hibernate only when the system supports it,
+  // and neither shows while Omarchy has turned system sleep off.
   readonly property var sleepActions: {
     var list = []
-    if (!root.suspendOff) list.push({ icon: "󰒲", label: "Suspend", command: "systemctl suspend" })
-    if (root.hibernateAvailable) list.push({ icon: "󰤁", label: "Hibernate", command: "systemctl hibernate" })
+    if (!root.suspendOff && !root.sleepDisabled) list.push({ icon: "󰒲", label: "Suspend", command: "systemctl suspend" })
+    if (root.hibernateAvailable && !root.sleepDisabled) list.push({ icon: "󰤁", label: "Hibernate", command: "systemctl hibernate" })
     list.push({ icon: "󱄄", label: "Screensaver", command: "omarchy-launch-screensaver force" })
     return list
   }
@@ -75,7 +79,9 @@ Panel {
     "printf 'stayAwake\\t%s\\n' \"$(omarchy-toggle-idle status | jq -r 'if .enabled then 1 else 0 end')\"",
     "printf 'screensaverOff\\t%s\\n' \"$(flag omarchy-toggle-enabled screensaver-off)\"",
     "printf 'suspendOff\\t%s\\n' \"$(flag omarchy-toggle-enabled suspend-off)\"",
-    "printf 'hibernate\\t%s\\n' \"$(flag omarchy-hibernation-available)\""
+    "printf 'hibernate\\t%s\\n' \"$(flag omarchy-hibernation-available)\"",
+    // Missing before 4.5: flag() then reports 0 and nothing changes.
+    "printf 'sleepDisabled\\t%s\\n' \"$(flag omarchy-sleep-disabled)\""
   ].join("\n")
 
   function runAction(command) {
@@ -110,6 +116,7 @@ Panel {
       else if (parts[0] === "screensaverOff") root.screensaverOff = on
       else if (parts[0] === "suspendOff") root.suspendOff = on
       else if (parts[0] === "hibernate") root.hibernateAvailable = on
+      else if (parts[0] === "sleepDisabled") root.sleepDisabled = on
     }
   }
 
