@@ -44,12 +44,13 @@ Panel {
   // Keeps the confirm tile's label while it fades out.
   property var lastPendingAction: null
 
-  // Omarchy 4.5.0 folded the separate per-action system commands into one
-  // `omarchy-system <action>` command; earlier releases still ship the old
-  // binaries. Prefer the grouped form and fall back when it is missing.
+  // Omarchy 4.5 folded the per-action power binaries into one grouped
+  // `omarchy-system <action>` command, the one its own System menu runs (the
+  // `omarchy system <action>` dispatcher only forwards to it). Earlier releases
+  // still ship the old per-action binaries, so fall back to those.
   function systemCommand(action) {
-    var legacy = "omarchy-system-" + action
-    return "if command -v omarchy-system >/dev/null 2>&1; then omarchy-system " + action + "; else " + legacy + "; fi"
+    return "if command -v omarchy-system >/dev/null 2>&1; then omarchy-system " + action
+      + "; else omarchy-system-" + action + "; fi"
   }
 
   readonly property var topActions: [
